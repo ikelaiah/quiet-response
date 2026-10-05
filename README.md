@@ -1,3 +1,5 @@
+![Quiet Response banner](assets/quiet-response-banner.svg)
+
 # Quiet Response
 
 **A free, private, fully offline, single-file QR code generator.**

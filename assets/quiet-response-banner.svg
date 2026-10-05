@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500" role="img" aria-labelledby="title desc">
+  <title id="title">Quiet Response — private QR codes, made on your device</title>
+  <desc id="desc">A privacy-focused QR code generator shown as a minimal phone and QR composition, with offline, no tracking, and export labels.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101527"/><stop offset=".52" stop-color="#171b31"/><stop offset="1" stop-color="#20203b"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#6353a7" stop-opacity=".4"/><stop offset="1" stop-color="#6353a7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="accent" x2="1"><stop stop-color="#9a8bff"/><stop offset="1" stop-color="#68d9cb"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#262a47"/><stop offset="1" stop-color="#191d34"/></linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b7b3e4" opacity=".12"/></pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="1498" height="498" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)"><path fill="url(#bg)" d="M0 0H1500V500H0z"/><ellipse cx="1130" cy="245" rx="480" ry="350" fill="url(#glow)"/><path d="M760 0H1500V500H760z" fill="url(#dots)"/></g>
+  <rect x="1" y="1" width="1498" height="498" rx="24" fill="none" stroke="#454365"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <g transform="translate(78 70)"><circle cx="18" cy="18" r="18" fill="#292645" stroke="#514c77"/><path d="M10 18L16 24L27 12" fill="none" stroke="#9c90ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="25" fill="#c3bedf" font-size="17" font-weight="600" letter-spacing="3">A QUIETLY PRIVATE TOOL</text></g>
+    <text x="76" y="218" fill="#f5f3ff" font-size="82" font-weight="700" letter-spacing="-2">Quiet<tspan dx="14" fill="url(#accent)">Response</tspan></text>
+    <text x="80" y="277" fill="#b6aaff" font-size="30" font-weight="600">Private QR codes. Made on your device.</text>
+    <text x="80" y="320" fill="#b7b8cd" font-size="20">No server. No account. Nothing leaves the page.</text>
+    <g transform="translate(80 376)" font-size="16" font-weight="600">
+      <rect width="124" height="36" rx="18" fill="#282744" stroke="#514b77"/><text x="62" y="24" text-anchor="middle" fill="#c2b7ff">Works offline</text>
+      <rect x="136" width="129" height="36" rx="18" fill="#202b3c" stroke="#3c5966"/><text x="200" y="24" text-anchor="middle" fill="#9ce0d5">No tracking</text>
+      <rect x="277" width="130" height="36" rx="18" fill="#282744" stroke="#514b77"/><text x="342" y="24" text-anchor="middle" fill="#c2b7ff">PNG + SVG</text>
+    </g>
+  </g>
+  <g transform="translate(875 66)">
+    <rect x="0" y="15" width="330" height="368" rx="38" fill="#080b18" opacity=".5"/>
+    <rect width="330" height="368" rx="38" fill="url(#panel)" stroke="#66608f" stroke-width="2"/>
+    <rect x="119" y="17" width="92" height="7" rx="4" fill="#45415f"/>
+    <rect x="24" y="48" width="282" height="278" rx="19" fill="#fbfaf6"/>
+    <g fill="#191927">
+      <path d="M48 72H116V140H48z M58 82V130H106V82z M70 94H94V118H70z" fill-rule="evenodd"/>
+      <path d="M214 72H282V140H214z M224 82V130H272V82z M236 94H260V118H236z" fill-rule="evenodd"/>
+      <path d="M48 226H116V294H48z M58 236V284H106V236z M70 248H94V272H70z" fill-rule="evenodd"/>
+      <path d="M134 76h14v14h-14zM162 76h14v14h-14zM148 90h14v14h-14zM176 104h14v14h-14zM134 118h14v14h-14zM162 132h14v14h-14zM190 132h14v14h-14zM130 154h18v18h-18zM158 154h14v14h-14zM186 160h14v14h-14zM214 154h14v14h-14zM242 160h14v14h-14zM274 154h14v14h-14zM132 186h14v14h-14zM160 182h18v18h-18zM190 190h14v14h-14zM218 184h14v14h-14zM246 190h14v14h-14zM278 184h10v14h-10zM132 210h14v14h-14zM158 214h14v14h-14zM186 210h14v14h-14zM216 210h14v14h-14zM244 214h14v14h-14zM276 210h12v14h-12zM134 236h14v14h-14zM164 244h14v14h-14zM190 238h14v14h-14zM218 246h14v14h-14zM244 238h14v14h-14zM274 248h14v14h-14zM132 274h14v14h-14zM162 278h14v14h-14zM190 270h14v14h-14zM220 278h14v14h-14zM250 274h14v14h-14zM276 278h12v12h-12z"/>
+    </g>
+    <circle cx="165" cy="184" r="26" fill="#fbfaf6"/><path d="M153 185l8 8 17-19" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="165" cy="348" r="7" fill="#69658e"/>
+  </g>
+  <g transform="translate(1258 150)" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="166" height="78" rx="16" fill="#22243d" stroke="#514d75"/><circle cx="24" cy="27" r="6" fill="#9b8cff"/><text x="42" y="33" fill="#e6e3f6" font-size="17" font-weight="600">Generate</text><text x="24" y="58" fill="#aeb0c6" font-size="14">right in your browser</text>
+    <rect y="100" width="166" height="78" rx="16" fill="#202c3d" stroke="#405a68"/><circle cx="24" cy="127" r="6" fill="#71d6c3"/><text x="42" y="133" fill="#e6f4f1" font-size="17" font-weight="600">Keep it local</text><text x="24" y="158" fill="#afbfc5" font-size="14">private by design</text>
+  </g>
+  <path d="M1205 242H1238" fill="none" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
