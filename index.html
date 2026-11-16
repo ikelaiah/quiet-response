@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quiet Response — QR Code Generator</title>
 <meta name="description" content="A free, single-file QR code generator. Custom colors, module shapes, logos, gradients, PNG & SVG export. No tracking, no server — everything happens in your browser.">
@@ -420,6 +421,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     font-size:.8rem;color:var(--ink-soft);
   }
   footer a{color:var(--accent-ink)}
+  footer details{margin-bottom:10px}
+  footer summary{cursor:pointer;color:var(--ink);font-weight:600}
+  footer ul{margin:6px 0;padding-left:18px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -770,6 +774,19 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
+  <details>
+    <summary>🔒 Private by design: how this page handles your data</summary>
+    <ul>
+      <li>QR codes are generated in this tab by an embedded copy of qrcode-generator 1.4.4. No server, account, cookies, analytics or tracking.</li>
+      <li>No network requests after the page loads, and no external scripts, fonts or images. It works offline.</li>
+      <li>Enforced by the browser: the page's security policy blocks all network connections.</li>
+      <li>Logos are read locally with <code>FileReader</code> and never uploaded.</li>
+      <li>Only design settings and theme are saved (<code>localStorage</code> keys <code>qr-settings</code>, <code>qr-theme</code>). Links, messages, contacts and Wi-Fi passwords are never saved.</li>
+      <li>Data leaves only when you download, copy or share the image.</li>
+      <li>A QR code is not encrypted. Anyone who scans a Wi-Fi code can read its password.</li>
+    </ul>
+    Check it: DevTools (F12) &rarr; Network stays empty while you work.
+  </details>
   Fully offline in a single HTML file — open the source, fork it, host it anywhere.
   Always test a printed code with a real phone camera before mass-producing it.
 </footer>

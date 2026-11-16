@@ -83,12 +83,32 @@ Download `index.html` and double-click it. That's the whole installation.
 
 ## 🔒 Privacy
 
-There is very little to disclose, which is rather the point:
+**Nothing you enter leaves the page.** Quiet Response is one HTML file with no backend.
 
-- No analytics, no cookies, no fingerprinting
-- No form submissions — there is no server to submit to
-- Logos you upload are read locally via `FileReader` and never transmitted anywhere
-- Appearance and export preferences are stored locally; entered QR content and Wi-Fi passwords are deliberately not stored
+| Question | Answer |
+| --- | --- |
+| Is my content sent anywhere? | No. Codes are generated in the tab by an embedded copy of qrcode-generator 1.4.4. |
+| Network requests? | None after the page loads. It works offline. |
+| What stops it from sending? | A Content Security Policy in the page: `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`. The browser blocks network requests, form posts and every remote script, style, font or image. Inline code is allowed because the whole app is one file. |
+| Third-party code? | Only the embedded QR library, inline in `index.html`. No CDN, web fonts, analytics or trackers. |
+| Accounts, cookies, fingerprinting? | None. No forms, no server to submit to. |
+| What about my logo? | Read locally with `FileReader`. Never uploaded. |
+| What is stored? | `localStorage` keys `qr-settings` (colours, shapes, size, frame label) and `qr-theme`. Links, messages, contacts and Wi-Fi passwords are never stored. |
+| What can leave the page? | Only what you click: download, copy or share the image. **Paste** reads your clipboard only when you press it. |
+| Who sees the page load? | The host logs a normal file request. Save `index.html` and open it from disk to avoid even that. |
+
+### Verify it yourself
+
+1. Open DevTools (**F12**) → **Network**, reload, then clear the list.
+2. Make codes, add a logo, export. The list stays empty.
+3. Go offline. Everything still works.
+4. View source: the CSP `<meta>` tag is on line 5.
+5. Read the source: one file, no build step.
+
+### Limits
+
+- A QR code is not encrypted. Anyone who scans a Wi-Fi code can read its password.
+- Browser extensions with page access can read any page, this one included.
 
 ---
 
