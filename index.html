@@ -21,44 +21,41 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 </script>
 <style>
   :root{
-    --paper:#F1F3F8;
-    --panel:#FFFFFF;
-    --ink:#10142A;
-    --ink-soft:#5A6178;
-    --line:#D8DEE9;
-    --line-strong:#C8D0DF;
-    --accent:#2B4BF2;
-    --accent-ink:#1B33C7;
-    --accent-soft:#E7EBFE;
+    --paper:#faf9f5;
+    --panel:#fffefa;
+    --ink:#26241f;
+    --ink-soft:#69665e;
+    --line:#dedbd2;
+    --line-strong:#bdb9ae;
+    --accent:#d74a18;
+    --accent-ink:#b2370c;
+    --accent-soft:#ffebdf;
     --warn:#B4540A;
     --warn-soft:#FDEEDC;
-    --field:#FAFBFE;
-    --check:#E4E7F0;
-    --radius:14px;
-    --shadow-card:0 1px 2px rgba(16,20,42,.05),0 8px 24px rgba(16,20,42,.035);
-    --shadow-card-open:0 2px 4px rgba(16,20,42,.055),0 14px 34px rgba(16,20,42,.055);
-    --shadow-preview:0 18px 48px rgba(16,20,42,.09);
-    --font-display:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --field:#fff;
+    --check:#e5e2da;
+    --stage:#f5f3ed;
+    --dot:#d9d5cb;
+    --font-display:"Helvetica Neue",Arial,sans-serif;
     --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",ui-monospace,monospace;
     color-scheme:light;
   }
   html[data-theme="dark"]{
-    --paper:#0A0E1B;
-    --panel:#141A2B;
-    --ink:#EEF1FA;
-    --ink-soft:#A0AAC5;
-    --line:rgba(157,171,207,.17);
-    --line-strong:rgba(157,171,207,.28);
-    --accent:#6C83FF;
-    --accent-ink:#A9B6FF;
-    --accent-soft:#222B4C;
-    --warn:#F0A35C;
-    --warn-soft:#3A2A17;
-    --field:#0D1424;
-    --check:#252D47;
-    --shadow-card:0 1px 2px rgba(0,0,0,.2),0 10px 28px rgba(0,0,0,.12);
-    --shadow-card-open:0 2px 5px rgba(0,0,0,.24),0 16px 38px rgba(0,0,0,.18);
-    --shadow-preview:0 22px 54px rgba(0,0,0,.28);
+    --paper:#1e1d1b;
+    --panel:#292825;
+    --ink:#faf6ed;
+    --ink-soft:#bfbab0;
+    --line:#47453f;
+    --line-strong:#777269;
+    --accent:#ff8855;
+    --accent-ink:#ffa37a;
+    --accent-soft:#503222;
+    --warn:#ffbc7d;
+    --warn-soft:#422b1c;
+    --field:#242320;
+    --check:#484640;
+    --stage:#22211f;
+    --dot:#413f39;
     color-scheme:dark;
   }
   body,.panel,.viewfinder,.tab,.btn,.seg button,.color-input,.logo-drop,
@@ -82,29 +79,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
 
   /* ---------- Header ---------- */
-  header{
-    max-width:1160px;margin:0 auto;
-    padding:28px 24px 8px;
-    display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  }
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand-mark{
-    width:34px;height:34px;flex:none;
-    display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2px;
-  }
-  .brand-mark span{background:var(--ink);border-radius:2px}
-  .brand-mark span.a{background:var(--accent)}
-  .brand-mark span.o{background:transparent}
-  h1{font-size:1.35rem;font-weight:700;letter-spacing:-0.01em}
-  h1 small{display:block;font-size:.78rem;font-weight:500;color:var(--ink-soft);letter-spacing:.02em}
-  .header-note{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft)}
-  .header-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .theme-toggle{
-    font:inherit;font-weight:600;font-size:.82rem;
-    padding:7px 14px;border-radius:999px;cursor:pointer;
-    border:1px solid var(--line);background:var(--panel);color:var(--ink);
-    display:inline-flex;align-items:center;gap:7px;
-  }
+  header,main,footer{width:min(1120px,92%);margin-inline:auto}
+  header,.brand,.header-right,.header-note,.theme-toggle{display:flex;align-items:center}
+  header{padding:24px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+  .brand{gap:11px;font-size:1.42rem;font-weight:700;letter-spacing:-.045em}
+  .brand-mark{width:34px;height:34px;color:var(--ink)}
+  .header-right{gap:22px}
+  .header-note{color:var(--ink-soft);font-size:.9rem;gap:7px}
+  .theme-toggle{justify-content:center;width:40px;height:40px;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+  #themeLabel{display:none}
   .theme-toggle:hover{border-color:var(--accent);color:var(--accent-ink)}
   .icon{width:18px;height:18px;display:block;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
   .theme-toggle .icon{width:17px;height:17px}
@@ -113,55 +97,22 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
 
   /* ---------- Layout ---------- */
-  main{
-    max-width:1160px;margin:0 auto;
-    padding:18px 24px 64px;
-    display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px;
-    align-items:start;
-  }
+  main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(370px,1fr);
+    gap:clamp(36px,6vw,88px);align-items:start;padding:48px 0}
   main>*{min-width:0}
-  @media (max-width:900px){
-    main{grid-template-columns:minmax(0,1fr);gap:14px}
-    .controls-col{display:contents}
-    .preview-col{order:1;position:static}
-    .controls-col>.panel{order:2;margin-top:0}
-    .controls-col>.panel.content-panel{order:0}
-    .controls-col>.panel,.preview-col{width:100%;min-width:0}
-    .preview-col .tips{margin-top:14px}
-    .viewfinder{padding:18px}
-    .canvas-wrap{max-width:320px;margin-inline:auto}
-    .viewfinder>.actions{display:none}
-  }
-  @media (max-width:520px){
-    header{padding:18px 16px 4px}
-    .header-note{display:none}
-    main{padding:12px 12px 104px}
-    .panel{padding:16px}
-    .canvas-wrap{max-width:230px}
-  }
-
-  /* ---------- Panels ---------- */
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:20px;
-    box-shadow:var(--shadow-card);
-  }
-  .panel + .panel{margin-top:18px}
-  .panel h2{
-    font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-    color:var(--ink-soft);margin-bottom:14px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .panel h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  details.panel{padding:0;overflow:hidden}
-  details.panel[open]{border-color:var(--line-strong);box-shadow:var(--shadow-card-open)}
+  h1{font:normal clamp(2.6rem,4.4vw,3.85rem)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+  h1 span{color:var(--accent)}
+  .intro{margin:12px 0 28px;color:var(--ink-soft);font-size:1rem}
+  .content-panel{padding-bottom:24px}
+  details.panel{overflow:hidden;border-top:1px solid var(--line)}
+  .controls-col details:last-child{border-bottom:1px solid var(--line)}
   details.panel>summary{
-    list-style:none;cursor:pointer;padding:17px 20px;min-height:58px;
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    color:var(--ink);font-size:.92rem;font-weight:700;
+    list-style:none;cursor:pointer;padding:20px 0;min-height:60px;
+    display:flex;align-items:center;gap:15px;
+    color:var(--ink);font-size:1.05rem;font-weight:600;letter-spacing:-.015em;
   }
+  summary>.icon:first-child{width:22px;height:22px}
+  .panel-chevron{margin-left:auto}
   details.panel>summary::-webkit-details-marker{display:none}
   details.panel>summary:hover{color:var(--accent-ink)}
   .panel-chevron{width:20px;height:20px;flex:none;color:var(--ink-soft);transition:transform .22s cubic-bezier(.22,1,.36,1),color .2s ease}
@@ -169,8 +120,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   details.panel[open]>summary .panel-chevron{transform:rotate(180deg)}
   details.panel.is-closing>summary .panel-chevron{transform:rotate(0)}
   details.panel.is-opening>summary .panel-chevron{transform:rotate(180deg)}
-  details.panel>summary small{display:block;color:var(--ink-soft);font-size:.76rem;font-weight:500;margin-top:2px}
-  details.panel>.panel-body{padding:0 20px 20px;border-top:1px solid var(--line)}
+  details.panel>summary small{display:block;color:var(--ink-soft);font-size:.875rem;font-weight:400;letter-spacing:0;margin-top:1px}
+  details.panel>.panel-body{padding:0 2px 20px}
   details.panel>.panel-body>:first-child{margin-top:18px}
   details.panel.panel-animating>.panel-body{overflow:hidden;will-change:height,opacity,transform}
   @media (prefers-reduced-motion:reduce){
@@ -179,15 +130,21 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
 
   /* ---------- Tabs ---------- */
-  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;min-width:0}
-  .tab{
-    font:inherit;font-weight:600;font-size:.85rem;
-    min-height:44px;padding:9px 14px;border-radius:999px;
-    border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);
-    cursor:pointer;
-  }
-  .tab:hover{border-color:var(--accent);color:var(--accent-ink)}
-  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .tabs{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .tab{font:600 .92rem var(--font-display);display:flex;align-items:center;gap:7px;
+    min-height:48px;padding:0 4px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;
+    background:none;color:var(--ink-soft);cursor:pointer}
+  .tab:hover,.tab[aria-selected="true"]{color:var(--accent-ink)}
+  .tab[aria-selected="true"]{border-color:var(--accent)}
+  #inpText{display:block;min-height:116px;padding:16px;font-size:1rem;border-color:var(--line-strong)}
+  #pane-link label{font-size:.94rem;margin-bottom:9px}
+  .field-actions .btn{background:none;min-height:36px;font-size:.875rem;border:0;padding:5px 0}
+  .field-actions .btn:hover{color:var(--accent-ink)}
+  .field-actions{align-items:center}
+  #btnExample{color:var(--accent-ink);margin-left:16px}
+  #btnExample:hover{text-decoration:underline}
+  #btnClearContent{margin-left:auto;color:var(--ink-soft)}
+  #pane-link:has(:placeholder-shown) #btnClearContent{display:none}
 
   /* ---------- Fields ---------- */
   .field{margin-bottom:12px}
@@ -207,7 +164,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:480px){.row{grid-template-columns:1fr}}
-  .field-help{font-size:.76rem;color:var(--ink-soft);margin-top:5px}
+  .field-help{font-size:.875rem;color:var(--ink-soft);margin-top:5px}
   .field-error{display:none;font-size:.78rem;color:var(--warn);margin-top:5px;font-weight:600}
   .field-error.show{display:block}
   [aria-invalid="true"]{border-color:var(--warn)!important}
@@ -261,7 +218,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   .mobile-bar{display:none}
   @media (max-width:900px){
-    main{padding-bottom:110px}
     .mobile-bar{
       display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;
       position:fixed;bottom:0;left:0;right:0;z-index:50;
@@ -302,27 +258,19 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   /* ---------- Preview column ---------- */
   .preview-col{position:sticky;top:18px}
-  .viewfinder{
-    position:relative;
-    border-radius:var(--radius);
-    background:var(--panel);
-    border:1px solid var(--line);
-    padding:26px;
-    box-shadow:var(--shadow-preview);
-  }
-  .viewfinder::before,.viewfinder::after,
-  .vf-corner::before,.vf-corner::after{
-    content:"";position:absolute;width:22px;height:22px;
-    border:2.5px solid var(--accent);
-  }
-  .viewfinder::before{top:10px;left:10px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
-  .viewfinder::after{top:10px;right:10px;border-left:none;border-bottom:none;border-radius:0 6px 0 0}
-  .vf-corner::before{bottom:10px;left:10px;border-right:none;border-top:none;border-radius:0 0 0 6px}
-  .vf-corner::after{bottom:10px;right:10px;border-left:none;border-top:none;border-radius:0 0 6px 0}
-  .canvas-wrap{
-    position:relative;overflow:hidden;border-radius:8px;
-    line-height:0;
-  }
+  .viewfinder{padding:24px;background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;box-shadow:0 6px 18px #382c1510}
+  .preview-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .preview-heading h2{font-size:1.12rem;letter-spacing:-.025em}
+  #dimensions{font: .82rem var(--font-mono);color:var(--ink-soft)}
+  .stage{background:radial-gradient(circle,var(--dot) 1px,transparent 1.15px) center/16px 16px var(--stage);
+    border-radius:12px;padding:24px;display:grid;place-items:center}
+  .canvas-wrap{width:100%;position:relative;overflow:hidden;line-height:0}
+  .canvas-wrap.empty{aspect-ratio:1}
+  .canvas-wrap.empty #qrCanvas{position:absolute}
+  .viewfinder:has(.empty) :is(.technical,.reliability){display:none}
+  .tips{margin-top:18px}
+  .tips .panel-body{padding-left:22px}
   .canvas-wrap.transparent{
     background-image:
       linear-gradient(45deg,var(--check) 25%,transparent 25%,transparent 75%,var(--check) 75%),
@@ -331,16 +279,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
   #qrCanvas{width:100%;height:auto;display:block;opacity:1;transform:scale(1);transition:opacity .24s ease,transform .3s cubic-bezier(.22,1,.36,1)}
   .canvas-wrap.empty #qrCanvas{opacity:0;transform:scale(.985)}
-  .scanline{
-    position:absolute;left:0;right:0;top:-8%;height:8%;
-    background:linear-gradient(to bottom,transparent,rgba(43,75,242,.09),transparent);
-    animation:scan 4s ease-in-out 3;
-    pointer-events:none;transition:opacity .2s ease;
-  }
-  .canvas-wrap.empty .scanline{opacity:0}
-  @keyframes scan{0%,100%{top:-8%}50%{top:100%}}
   @media (prefers-reduced-motion:reduce){
-    .scanline{display:none}
     html{scroll-behavior:auto}
     .swatch:hover{transform:none}
   }
@@ -364,10 +303,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   .reliability-state{font-size:.78rem;font-weight:700;color:var(--ink-soft);text-align:right;overflow-wrap:anywhere}
   .reliability ul{margin:8px 0 0 18px;color:var(--ink-soft);font-size:.78rem}
   .reliability li+li{margin-top:4px}
-  .empty-preview{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:13px;text-align:center;padding:24px;color:var(--ink-soft);line-height:1.4;background:var(--field);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s}
-  .empty-preview-icon{width:54px;height:54px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--accent);box-shadow:var(--shadow-card)}
-  .empty-preview strong{display:block;color:var(--ink);font-size:.92rem}
-  .empty-preview small{display:block;font-weight:500;font-size:.76rem;margin-top:4px}
+  .empty-preview{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:13px;text-align:center;color:var(--ink-soft);line-height:1.4;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s}
+  .fox{width:clamp(112px,12vw,156px);max-width:100%;color:var(--ink)}
+  .empty-preview strong{display:block;color:var(--ink);font-size:1rem}
+  .empty-preview small{display:block;font-size:.875rem;margin-top:3px}
   .canvas-wrap.empty .empty-preview{opacity:1;visibility:visible;transition-delay:0s}
   .notice{
     display:none;margin-top:12px;padding:9px 12px;border-radius:9px;
@@ -386,8 +325,11 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
   }
   .btn:hover{border-color:var(--ink)}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .actions .btn{font-size:.9rem;min-height:48px;padding:10px 5px}
+  .actions .btn:disabled,.mobile-bar .btn:disabled{opacity:1;color:var(--ink-soft);background:var(--stage)}
+  .actions .primary:disabled,.mobile-bar .primary:disabled{border-color:transparent;background:var(--line)}
+  .btn.primary:enabled:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
   .btn.small{font-size:.8rem;padding:7px 10px}
   .btn.full{grid-column:1/-1}
   .btn[hidden]{display:none}
@@ -406,40 +348,69 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   @media (max-width:520px){
     .swatch{width:44px;height:44px}
     .size-custom{grid-template-columns:1fr 100px}
-    .mobile-bar .btn{font-size:.76rem}
+    .mobile-bar .btn{font-size:.8rem;gap:4px}
+    .mobile-bar:not(.no-share) .btn .icon{display:none}
     .mobile-bar .btn .icon{width:16px;height:16px}
     .reliability-head{align-items:flex-start;flex-wrap:wrap}
     .reliability-state{margin-left:auto}
   }
 
   @media (prefers-reduced-motion:reduce){
-    #qrCanvas,.empty-preview,.scanline,.swatch{transition:none}
+    #qrCanvas,.empty-preview,.swatch{transition:none}
   }
 
   footer{
-    max-width:1160px;margin:0 auto;padding:0 24px 40px;
+    border-top:1px solid var(--line);padding:22px 0 40px;
     font-size:.8rem;color:var(--ink-soft);
   }
   footer a{color:var(--accent-ink)}
   footer details{margin-bottom:10px}
   footer summary{cursor:pointer;color:var(--ink);font-weight:600}
   footer ul{margin:6px 0;padding-left:18px;line-height:1.55}
+  @media(max-width:1050px){
+    .tab{flex-direction:column;gap:5px;padding:10px 2px}
+  }
+  @media(max-width:900px){
+    header,main,footer{max-width:620px}
+    main{grid-template-columns:minmax(0,1fr);gap:0;padding:30px 0}
+    .controls-col{display:contents}
+    .preview-col{position:static;order:1}
+    .controls-col details{order:2}
+    .viewfinder>.actions{display:none}
+    .canvas-wrap{max-width:300px}
+    .stage{padding:20px}
+    footer{padding-bottom:110px}
+  }
+  @media(max-width:560px){
+    header{padding:15px 0}
+    .brand{font-size:1.2rem}
+    .brand-mark{width:28px;height:28px}
+    .header-note{display:none}
+    h1{font-size:clamp(2rem,10.5vw,2.9rem)}
+    .intro{font-size:.92rem;margin:8px 0 14px}
+    .tab{font-size:.8rem}
+    .tabs{margin-bottom:18px}
+    .viewfinder{padding:15px}
+    .stage{padding:12px}
+    .canvas-wrap{max-width:245px}
+    .field-actions .btn{font-size:.82rem}
+    .empty-preview{gap:6px}
+    .empty-preview small{font-size:.8rem}
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <span></span><span class="o"></span><span></span><span class="a"></span>
-      <span class="o"></span><span></span><span class="o"></span><span></span>
-      <span></span><span class="o"></span><span class="a"></span><span class="o"></span>
-      <span class="a"></span><span></span><span class="o"></span><span></span>
-    </div>
-    <h1>Quiet Response<small>QR code generator — free, private, in-browser</small></h1>
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path fill-rule="evenodd" d="M0 0h10v10H0zM3 3v4h4V3zM14 0h10v10H14zM17 3v4h4V3zM0 14h10v10H0zM3 17v4h4v-4z"/>
+      <path fill="#ed5722" d="M14 14h6v5h4v5h-5v-5h-5zM14 21h3v3h-3zM21 14h3v3h-3z"/>
+    </svg>
+    Quiet Response
   </div>
   <div class="header-right">
-    <span class="header-note">fully offline · no tracking · nothing leaves this page</span>
+    <span class="header-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 12l3 3 5-6"/></svg>Private &amp; offline</span>
     <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme">
       <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg>
       <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
@@ -453,26 +424,27 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <div class="controls-col">
 
     <section class="panel content-panel" aria-labelledby="contentHeading">
-      <h2 id="contentHeading">Content</h2>
+      <h1 id="contentHeading">Create a QR code<span>.</span></h1>
+      <p class="intro">Choose what to share, then make it your own.</p>
       <div class="tabs" role="tablist" aria-label="Content type">
-        <button class="tab" id="tab-link" role="tab" aria-selected="true" aria-controls="pane-link" tabindex="0" data-tab="link">Link / Text</button>
-        <button class="tab" id="tab-wifi" role="tab" aria-selected="false" aria-controls="pane-wifi" tabindex="-1" data-tab="wifi">Wi-Fi</button>
-        <button class="tab" id="tab-email" role="tab" aria-selected="false" aria-controls="pane-email" tabindex="-1" data-tab="email">Email</button>
-        <button class="tab" id="tab-sms" role="tab" aria-selected="false" aria-controls="pane-sms" tabindex="-1" data-tab="sms">SMS</button>
-        <button class="tab" id="tab-vcard" role="tab" aria-selected="false" aria-controls="pane-vcard" tabindex="-1" data-tab="vcard">Contact</button>
+        <button class="tab" id="tab-link" role="tab" aria-selected="true" aria-controls="pane-link" tabindex="0" data-tab="link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Link or text</button>
+        <button class="tab" id="tab-wifi" role="tab" aria-selected="false" aria-controls="pane-wifi" tabindex="-1" data-tab="wifi"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8Q12-1 22 8M5 12Q12 5 19 12M8 16Q12 12 16 16M12 20h.1"/></svg>Wi-Fi</button>
+        <button class="tab" id="tab-email" role="tab" aria-selected="false" aria-controls="pane-email" tabindex="-1" data-tab="email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg>Email</button>
+        <button class="tab" id="tab-sms" role="tab" aria-selected="false" aria-controls="pane-sms" tabindex="-1" data-tab="sms"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1-5a9 9 0 1 1 17-5Z"/></svg>SMS</button>
+        <button class="tab" id="tab-vcard" role="tab" aria-selected="false" aria-controls="pane-vcard" tabindex="-1" data-tab="vcard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM6 10a2 2 0 1 0 4 0 2 2 0 1 0-4 0M5 16q3-5 6 0M14 10h5M14 14h4"/></svg>Contact</button>
       </div>
 
       <div class="tab-pane" id="pane-link" role="tabpanel" aria-labelledby="tab-link" data-pane="link">
         <div class="field">
-          <label for="inpText">Link or text</label>
-          <textarea id="inpText" placeholder="Paste a link or enter text" spellcheck="false" autocapitalize="none" aria-describedby="linkHelp linkError"></textarea>
-          <div class="field-help" id="linkHelp">Web addresses should include https:// so phones open them as links.</div>
+          <label for="inpText">Your content</label>
+          <textarea id="inpText" placeholder="Paste a URL or type your text here…" spellcheck="false" autocapitalize="none" aria-describedby="linkHelp linkError"></textarea>
+          <div class="field-help" id="linkHelp">Include https:// to make a link open in a browser.</div>
           <div class="field-error" id="linkError"></div>
           <button class="inline-action" id="urlFix" type="button" hidden></button>
           <div class="field-actions">
-            <button class="btn small" id="btnPaste" type="button">Paste</button>
-            <button class="btn small" id="btnExample" type="button">Try an example</button>
-            <button class="btn small" id="btnClearContent" type="button">Clear content</button>
+            <button class="btn small" id="btnPaste" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v17h14V5h-4M9 3h6v4H9z"/></svg>Paste</button>
+            <button class="btn small" id="btnExample" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M10 8l6 4-6 4z"/></svg>Try an example</button>
+            <button class="btn small" id="btnClearContent" type="button">Clear</button>
           </div>
         </div>
       </div>
@@ -572,7 +544,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     </section>
 
     <details class="panel" id="appearancePanel">
-      <summary><span>Customize appearance<small>Colors, gradients and module shapes</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20q3 0 2-3t3-4q6 0 5-5T12 2ZM7 10h.5M11 6h.5M16 8h.5M7 15h.5"/></svg><span>Customize appearance<small>Colors, gradients and module shapes</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="panel-body">
       <div class="color-grid">
         <div>
@@ -622,7 +594,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     </details>
 
     <details class="panel" id="logoPanel">
-      <summary><span>Add a logo<small>Place a local image in the centre</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 18l6-6 4 4 4-6 4 5M8 8h.2"/></svg><span>Add a logo<small>Place an image in the center</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="panel-body">
       <div class="logo-drop" id="logoDrop" tabindex="0" role="button" aria-label="Upload a center logo">
         <svg class="icon upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
@@ -645,7 +617,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     </details>
 
     <details class="panel" id="framePanel">
-      <summary><span>Add a frame<small>Optional color and call-to-action label</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V2h5M17 2h5v5M2 17v5h5M17 22h5v-5M7 7h10v10H7z"/></svg><span>Add a frame<small>Optional color and call-to-action label</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="panel-body">
       <label class="checkline"><input type="checkbox" id="frameOn"> Add a colored frame with a label</label>
       <div id="frameFields" hidden>
@@ -668,7 +640,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     </details>
 
     <details class="panel" id="outputPanel">
-      <summary><span>Advanced export<small>Dimensions, quiet zone and recovery level</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z"/></svg><span>Advanced export<small>Dimensions, quiet zone and recovery level</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="panel-body">
       <div class="field">
         <label>Image width</label>
@@ -686,21 +658,21 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       <div class="field" style="margin-top:12px">
         <label for="quietZone">Quiet zone <span class="hint">(blank border, in modules)</span></label>
         <select id="quietZone">
-          <option value="4" selected>4 — Recommended</option>
-          <option value="8">8 — Extra spacing</option>
-          <option value="3">3 — Reduced</option>
-          <option value="2">2 — Risky</option>
-          <option value="1">1 — Risky</option>
-          <option value="0">0 — No quiet zone</option>
+          <option value="4" selected>4 · Recommended</option>
+          <option value="8">8 · Extra spacing</option>
+          <option value="3">3 · Reduced</option>
+          <option value="2">2 · Risky</option>
+          <option value="1">1 · Risky</option>
+          <option value="0">0 · No quiet zone</option>
         </select>
       </div>
       <div class="field" style="margin-top:12px">
-        <label for="ecLevel">Error correction <span class="hint">(higher survives more damage — and logos)</span></label>
+        <label for="ecLevel">Error correction <span class="hint">(higher levels tolerate more damage)</span></label>
         <select id="ecLevel">
-          <option value="L">L — Low (7%)</option>
-          <option value="M" selected>M — Medium (15%)</option>
-          <option value="Q">Q — Quartile (25%)</option>
-          <option value="H">H — High (30%)</option>
+          <option value="L">L · Low (7%)</option>
+          <option value="M" selected>M · Medium (15%)</option>
+          <option value="Q">Q · Quartile (25%)</option>
+          <option value="H">H · High (30%)</option>
         </select>
       </div>
       <div class="field" style="margin-top:14px">
@@ -713,15 +685,37 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <!-- ============ RIGHT: PREVIEW ============ -->
   <div class="preview-col">
     <div class="viewfinder">
-      <div class="vf-corner" aria-hidden="true"></div>
+      <div class="preview-heading"><h2>Live preview</h2><span id="dimensions"></span></div>
+      <div class="stage">
       <div class="canvas-wrap empty" id="canvasWrap">
         <canvas id="qrCanvas" width="1024" height="1024" role="img" aria-label="No QR code generated yet"></canvas>
         <div class="empty-preview" id="emptyPreview" aria-live="polite">
-          <svg class="icon empty-preview-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v4h-2zM14 18h4v2h-4z"/></svg>
-          <div><strong id="emptyTitle">Start with your content</strong><small id="emptyHint">Your QR code will appear here instantly.</small></div>
+          <svg class="fox" viewBox="0 0 48 38" aria-hidden="true" shape-rendering="crispEdges">
+            <!-- A sleeping fox inside the scanner marks -->
+            <path fill="currentColor" d="M0 0h7v1H1v6H0zM41 0h7v7h-1V1h-6zM0 31h1v6h6v1H0zM47 31h1v6h-7v-1h6z"/>
+            <path fill="var(--line)" d="M5 32h38v1H5z"/>
+            <path fill="#ce4219" d="M13 24h5v-5h4v-3h4v-2h9v2h3v2h2v3h2v8h-3v2H13z"/>
+            <path fill="#fa7029" d="M7 12h2v2h2v2h2v1h5v-2h2v-2h2v-2h2v9h2v5h-2v3H8v-2H5v-4h2z"/>
+            <path fill="#382a23" d="M7 12h2v2h2v2H9v2H7zM22 11h2v6h-2v-2h-2v-2h2z"/>
+            <path fill="#fff9e7" d="M5 23h6v1h2v1h4v-1h2v-1h7v3h-3v2h-4v2h-9v-2H7v-2H5z"/>
+            <path fill="#382a23" d="M9 21h1v1h3v1H9zM17 22h3v-1h1v2h-4zM14 25h3v2h-3z"/>
+            <path fill="#f77028" d="M13 29h6v-2h5v-2h8v-2h4v-2h3v-3h2v2h2v8h-2v2h-3v2H16z"/>
+            <path fill="#fff9e7" d="M8 27h7v2h4v-2h5v2h-2v3H12v-1h-2v-2H8z"/>
+            <path fill="currentColor" d="M27 7h5v2h-1v1h-1v1h2v1h-5v-1h1v-1h1V9h1V8h-3zM34 2h5v2h-1v1h-1v1h2v1h-5V6h1V5h1V4h1V3h-3z"/>
+          </svg>
+          <div><strong id="emptyTitle">Your QR code will appear here</strong><small id="emptyHint">Add content to get started.</small></div>
         </div>
-        <div class="scanline" aria-hidden="true"></div>
+        </div>
       </div>
+      <div class="notice warn" id="noticeError" role="alert"></div>
+      <div class="notice info" id="noticeInfo" role="status"></div>
+      <div class="actions">
+        <button class="btn primary" id="btnPng"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download PNG</button>
+        <button class="btn" id="btnSvg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg>Download SVG</button>
+        <button class="btn" id="btnCopy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy image</button>
+        <button class="btn" id="btnShare" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>Share QR</button>
+      </div>
+      <p class="helper-note" id="copyHelp" hidden>Image copying requires a secure HTTPS page in this browser. PNG download still works.</p>
       <div class="reliability" id="reliability" aria-live="polite">
         <div class="reliability-head">
           <span class="reliability-label"><span class="reliability-dot" aria-hidden="true"></span> Scan reliability</span>
@@ -738,25 +732,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <span id="metaChars">0 chars</span>
         </div>
       </details>
-      <div class="notice warn" id="noticeError" role="alert"></div>
-      <div class="notice info" id="noticeInfo" role="status"></div>
-      <div class="actions">
-        <button class="btn primary" id="btnPng"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download PNG</button>
-        <button class="btn" id="btnSvg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg>Download SVG</button>
-        <button class="btn" id="btnCopy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy image</button>
-        <button class="btn" id="btnShare" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>Share QR</button>
-      </div>
-      <p class="helper-note" id="copyHelp" hidden>Image copying requires a secure HTTPS page in this browser. PNG download still works.</p>
     </div>
 
     <details class="panel tips">
-      <summary><span>Before you print<small>Five quick checks for reliable results</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v8H6z"/></svg><span>Before you print<small>Five quick checks for reliable results</small></span><svg class="icon panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="panel-body">
       <ul>
-        <li><strong>Test with a real phone camera</strong> — especially before a big print run.</li>
+        <li><strong>Test with a real phone camera</strong>, especially before a big print run.</li>
         <li>Keep the <strong>quiet zone at 4 or more</strong> for stickers and posters.</li>
         <li><strong>Dark code on a light background</strong> scans most reliably across devices.</li>
-        <li>Matte finishes scan better than glossy — glare is the enemy of little squares.</li>
+        <li>Choose a matte finish to reduce glare.</li>
         <li>Printing small? Shorter links make coarser, easier-to-scan codes.</li>
       </ul>
       </div>
@@ -775,7 +760,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
 <footer>
   <details>
-    <summary>🔒 Private by design: how this page handles your data</summary>
+    <summary>How your data stays private</summary>
     <ul>
       <li>QR codes are generated in this tab by an embedded copy of qrcode-generator 1.4.4. No server, account, cookies, analytics or tracking.</li>
       <li>No network requests after the page loads, and no external scripts, fonts or images. It works offline.</li>
@@ -787,8 +772,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     </ul>
     Check it: DevTools (F12) &rarr; Network stays empty while you work.
   </details>
-  Fully offline in a single HTML file — open the source, fork it, host it anywhere.
-  Always test a printed code with a real phone camera before mass-producing it.
 </footer>
 
 <script>
@@ -1035,10 +1018,11 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
     canvas.width = L.W;
     canvas.height = L.H;
+    $("dimensions").textContent = L.W + " × " + L.H + " px";
     ctx.clearRect(0, 0, L.W, L.H);
 
     if(result.empty){
-      setPreviewState(true, "Start with your content", "Your QR code will appear here instantly.");
+      setPreviewState(true, "Your QR code will appear here", "Add content to get started.");
       errBox.classList.remove("show");
       $("metaModules").textContent = "— × — modules";
       $("metaVersion").textContent = "version —";
